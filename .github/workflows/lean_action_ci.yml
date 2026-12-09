@@ -29,3 +29,11 @@ jobs:
       - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596 # v1.6.0
       - name: Axiom audit
         run: scripts/check-axioms.sh
+      - name: Verify Gitleaks hook and CI version parity
+        run: |
+          hook_ver=$(sed -nE 's/.*#.*v([0-9]+\.[0-9]+\.[0-9]+).*/\1/p' .pre-commit-config.yaml | head -n 1)
+          ci_ver=$(sed -nE 's/.*gitleaks_([0-9]+\.[0-9]+\.[0-9]+)_linux_x64\.tar\.gz.*/\1/p' .github/workflows/gitleaks.yml | head -n 1)
+          if [ -z "$hook_ver" ] || [ "$hook_ver" != "$ci_ver" ]; then
+            echo "::error::Gitleaks version mismatch: pre-commit=$hook_ver vs gitleaks.yml=$ci_ver"
+            exit 1
+          fi
