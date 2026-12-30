@@ -2,6 +2,7 @@ name: Lean Action CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -14,6 +15,7 @@ concurrency:
 
 jobs:
   build:
+    name: Build and audit proofs
     runs-on: ubuntu-24.04
     timeout-minutes: 30
 
