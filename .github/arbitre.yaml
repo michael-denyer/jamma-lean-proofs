@@ -5,11 +5,6 @@ profile: pedantic
 rules:
   # Style only.
   require-shell: off
-  require-expression-wrapping: off
-  # actionlint 1.7.12 rejects the $/... syntax.
-  self-repository: off
-  # Reads the branches of the clone, and a CI checkout has only one.
-  unmatched-branch-filter: off
   # Same wait as Dependabot's cooldown.
   action-release-cooldown:
     days: 7
