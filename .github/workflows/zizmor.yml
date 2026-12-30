@@ -32,3 +32,23 @@ jobs:
           annotations: true
           persona: pedantic
           min-severity: low
+
+  arbitre:
+    name: arbitre
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # pip checks the hash of the wheel. jdx/arbitre, the published action,
+      # does not verify the binary that it downloads.
+      - name: Install arbitre
+        run: |
+          python3 -m venv "$RUNNER_TEMP/arbitre"
+          "$RUNNER_TEMP/arbitre/bin/pip" install --require-hashes --only-binary :all: -r .github/requirements.txt
+      - name: Run arbitre
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          "$RUNNER_TEMP/arbitre/bin/arbitre" --online --strict-exit --format github

@@ -21,7 +21,7 @@ scripts/check-axioms.sh
 `scripts/check-axioms.sh` runs `Audit.lean` and fails unless every audited
 theorem depends only on Lean's standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`). An unfinished proof would show `sorryAx`. CI runs the same gate
-on every push.
+on every pull request and every push to `main`.
 
 ## Claims and the evidence behind them
 
